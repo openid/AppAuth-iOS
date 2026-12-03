@@ -124,10 +124,12 @@ and your project, and including the headers.  Here is a suggested configuration:
 
 1. Create an Xcode Workspace.
 2. Add `AppAuth.xcodeproj` to your Workspace.
-3. Include libAppAuth as a linked library for your target (in the "General ->
-Linked Framework and Libraries" section of your target).
+3. Include `libAppAuth-iOS.a` (`libAppAuth-macOS.a` on macOS) as a linked library for your target
+(in the "General -> Linked Framework and Libraries" section of your target).
 4. Add `AppAuth-iOS/Sources` to your search paths of your target, set to recursive ("Build
 Settings -> "Header Search Paths").
+5. Add `-ObjC` to your target's linker flags ("Build Settings -> "Other Linker Flags"), so the
+linker loads AppAuth's categories, such as the `OIDAuthState` convenience methods.
 
 *Note: There is no static library for AppAuthTV.*
 
