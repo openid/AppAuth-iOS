@@ -1,3 +1,6 @@
+# Unreleased
+- Dropped Carthage support. AppAuth 3.1.0 is the last release that supports Carthage; use Swift Package Manager instead. The two Carthage example apps are removed.
+
 # 3.1.0
 - Discovery documents with a JSON `null` or a non-string value in an optional URL-valued field no longer raise `NSInvalidArgumentException`; the property reads as `nil`. The same value in a required URL field now fails with `OIDErrorCodeInvalidDiscoveryDocument`. An `authorization_endpoint` that does not parse now fails the document too, like the other required URL fields. Addresses issue #380. ([#983](https://github.com/openid/AppAuth-iOS/pull/983))
 - Improved the state validation error messages to distinguish a missing `state` parameter from a mismatched one. The end session message now notes that a provider's `end_session_endpoint` may point at a legacy or SAML single-logout endpoint, which does not echo `state`. Addresses issue #956. ([#977](https://github.com/openid/AppAuth-iOS/pull/977))

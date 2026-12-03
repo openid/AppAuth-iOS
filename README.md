@@ -1,14 +1,13 @@
 ![AppAuth for iOS and macOS](https://rawgit.com/openid/AppAuth-iOS/master/appauth_lockup.svg)
 [![tests](https://github.com/openid/AppAuth-iOS/actions/workflows/tests.yml/badge.svg?event=push)](https://github.com/openid/AppAuth-iOS/actions/workflows/tests.yml)
 [![codecov](https://codecov.io/gh/openid/AppAuth-iOS/branch/master/graph/badge.svg)](https://codecov.io/gh/openid/AppAuth-iOS)
-[![Carthage compatible](https://img.shields.io/badge/Carthage-compatible-brightgreen.svg?style=flat)](https://github.com/Carthage/Carthage)
 [![SwiftPM compatible](https://img.shields.io/badge/SwiftPM-compatible-brightgreen.svg?style=flat)](https://swift.org/package-manager)
 [![Release](https://img.shields.io/github/v/release/openid/AppAuth-iOS?style=flat)](https://github.com/openid/AppAuth-iOS/releases)
 [![License](https://img.shields.io/github/license/openid/AppAuth-iOS?style=flat)](LICENSE)
 [![Catalyst compatible](https://img.shields.io/badge/Catalyst-compatible-brightgreen.svg?style=flat)](https://developer.apple.com/documentation/xcode/creating_a_mac_version_of_your_ipad_app)
 
 > [!IMPORTANT]
-> **CocoaPods distribution is deprecated.** CocoaPods trunk becomes read-only on December 2, 2026. AppAuth 3.0.0 is the last version published to CocoaPods; future releases are distributed through Swift Package Manager and Carthage. See [Migrating from CocoaPods to Swift Package Manager](MIGRATING_FROM_COCOAPODS.md).
+> **CocoaPods distribution is deprecated.** CocoaPods trunk becomes read-only on December 2, 2026. AppAuth 3.0.0 is the last version published to CocoaPods; future releases are distributed through Swift Package Manager. See [Migrating from CocoaPods to Swift Package Manager](MIGRATING_FROM_COCOAPODS.md).
 
 AppAuth for iOS and macOS, and tvOS is a client SDK for communicating with 
 [OAuth 2.0](https://tools.ietf.org/html/rfc6749) and 
@@ -93,7 +92,9 @@ points with your client info to try the demo).
 
 ## Setup
 
-AppAuth supports three options for dependency management.
+AppAuth is distributed through Swift Package Manager. You can also build it as a static library
+from `AppAuth.xcodeproj`. Carthage is no longer supported; AppAuth 3.1.0 is the last release that
+supports it.
 
 ### Swift Package Manager
 
@@ -116,17 +117,6 @@ dependencies: [
 If you currently use CocoaPods, see
 [Migrating from CocoaPods to Swift Package Manager](MIGRATING_FROM_COCOAPODS.md).
 
-### Carthage
-
-With [Carthage](https://github.com/Carthage/Carthage), add the following
-line to your `Cartfile`:
-
-    github "openid/AppAuth-iOS" "master"
-
-Then, run `carthage bootstrap`.
-
-**tvOS:** Use the `AppAuthTV` framework.
-
 ### Static Library
 
 You can also use AppAuth as a static library. This requires linking the library
@@ -134,10 +124,12 @@ and your project, and including the headers.  Here is a suggested configuration:
 
 1. Create an Xcode Workspace.
 2. Add `AppAuth.xcodeproj` to your Workspace.
-3. Include libAppAuth as a linked library for your target (in the "General ->
-Linked Framework and Libraries" section of your target).
-4. Add `AppAuth-iOS/Source` to your search paths of your target ("Build Settings ->
-"Header Search Paths").
+3. Include `libAppAuth-iOS.a` (`libAppAuth-macOS.a` on macOS) as a linked library for your target
+(in the "General -> Linked Framework and Libraries" section of your target).
+4. Add `AppAuth-iOS/Sources` to your search paths of your target, set to recursive ("Build
+Settings -> "Header Search Paths").
+5. Add `-ObjC` to your target's linker flags ("Build Settings -> "Other Linker Flags"), so the
+linker loads AppAuth's categories, such as the `OIDAuthState` convenience methods.
 
 *Note: There is no static library for AppAuthTV.*
 
