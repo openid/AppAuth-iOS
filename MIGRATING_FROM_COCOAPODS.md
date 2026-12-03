@@ -2,8 +2,7 @@
 
 CocoaPods trunk becomes read-only on December 2, 2026. AppAuth 3.0.0 is the last
 version published to CocoaPods. Existing pod versions remain installable, but
-future AppAuth releases are distributed via Swift Package Manager (and Carthage)
-only.
+future AppAuth releases are distributed via Swift Package Manager only.
 
 ## Steps
 
@@ -39,8 +38,7 @@ errors.
 
 ## If you can't migrate yet
 
-You can stay on AppAuth 3.0.0 via CocoaPods, or use
-[Carthage](README.md#carthage).
+You can stay on AppAuth 3.0.0 via CocoaPods.
 
 ## Cross-platform wrappers
 

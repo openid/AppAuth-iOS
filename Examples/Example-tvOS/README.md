@@ -16,7 +16,7 @@ open Example-tvOS.xcworkspace
 ```
 
 This workspace is configured to include AppAuth via CocoaPods. You can also include AppAuthTV using 
-Carthage or Swift Package Manager, please see the main [README](../../README.md) for instructions. 
+Swift Package Manager, please see the main [README](../../README.md) for instructions. 
 
 ## Configuration
 
