@@ -35,13 +35,41 @@ in all protocol requests and responses.
 For tvOS, AppAuth implements [OAuth 2.0 Device Authorization Grant
 ](https://tools.ietf.org/html/rfc8628) to allow for tvOS sign-ins through a secondary device.
 
+## Supported versions
+
+### Policy
+
+**Xcode:** We support the two latest major versions of Xcode. Note that if Apple stops accepting one
+of the last two major versions for App Store submissions, we will also stop supporting it. Xcode
+betas are best-effort.
+
+**Swift:** We support the Swift versions that ship with the supported versions of Xcode.
+
+**Platforms:** We support the oldest iOS, macOS, tvOS and watchOS versions that the latest major
+version of Xcode can build apps for. We only raise these minimums in a major release, since raising
+a minimum is a breaking change under [semantic versioning](https://semver.org).
+
+**Older releases:** Fixes, security fixes included, go into the latest version only. You can
+stay on an older major version, but it won't get them.
+
+**CI:** Our CI runs on GitHub-hosted macOS runners, so it only covers the Xcode versions GitHub has
+installed. When GitHub retires an older Xcode that's still supported here, we keep supporting it on
+a best-effort basis, but CI stops testing it.
+
+### Currently supported
+
+| | Minimum version |
+|---|---|
+| Xcode | 26.2 |
+| Swift | 6.2 |
+| iOS (including Mac Catalyst) | 15.0 |
+| macOS | 12.0 |
+| tvOS | 15.0 |
+| watchOS | 9.0 |
+
 ## Specification
 
 ### iOS
-
-#### Supported Versions
-
-AppAuth supports iOS 15 and above.
 
 Authentication is performed using `ASWebAuthenticationSession`.
 
@@ -60,10 +88,6 @@ confidentiality of the client secrets may not work well.
 
 ### macOS
 
-#### Supported Versions
-
-AppAuth supports macOS 12 and above.
-
 #### Authorization Server Requirements
 
 AppAuth for macOS supports both custom schemes; a loopback HTTP redirects
@@ -77,9 +101,7 @@ confidentiality of the client secrets may not work well.
 
 ### tvOS
 
-#### Supported Versions
-
-AppAuth supports tvOS 15.0 and above. Please note that while it is possible to run the standard AppAuth library on tvOS, the documentation below describes implementing [OAuth 2.0 Device Authorization Grant](https://tools.ietf.org/html/rfc8628) (AppAuthTV).
+Please note that while it is possible to run the standard AppAuth library on tvOS, the documentation below describes implementing [OAuth 2.0 Device Authorization Grant](https://tools.ietf.org/html/rfc8628) (AppAuthTV).
 
 #### Authorization Server Requirements
 
