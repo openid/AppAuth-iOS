@@ -49,7 +49,7 @@ betas are best-effort.
 version of Xcode can build apps for. We only raise these minimums in a major release, since raising
 a minimum is a breaking change under [semantic versioning](https://semver.org).
 
-**Older releases:** Fixes, security fixes included, go into the latest major version only. You can
+**Older releases:** Fixes, security fixes included, go into the latest version only. You can
 stay on an older major version, but it won't get them.
 
 **CI:** Our CI runs on GitHub-hosted macOS runners, so it only covers the Xcode versions GitHub has
